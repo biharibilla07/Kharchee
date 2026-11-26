@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # 💻 Kharcha.exe
 
 ### Debug your spending before your bank balance does.
@@ -34,3 +35,7 @@ Currently under development.
 ## 👨‍💻 Developer
 
 Ravi Anand
+=======
+# Kharch.exe
+A Java-based personal expense tracker and budget management system to manage income, track daily expenses, monitor spending habits, and maintain financial discipline. Built using Core Java and OOP concepts.
+>>>>>>> df830795787fa301ce92d785c937343c5a947f51
