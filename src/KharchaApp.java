@@ -5,6 +5,10 @@ import java.util.Scanner;
 
 
 class KharchaApp{
+
+    static double income = 0;
+    static double expense = 0;
+    static Scanner sc = new Scanner(System.in);
     public static void main(String [] args){
         launchApplication();
     }
@@ -12,7 +16,7 @@ class KharchaApp{
 
 
     public static void launchApplication(){
-        Scanner sc = new Scanner(System.in);
+        
         while (true){
             
         System.out.println("=========================================================================\n");
@@ -49,13 +53,25 @@ class KharchaApp{
 }
     
     public static void addIncome(){
+    
     System.out.println("ADD INCOME");
     // Add logic to add income
+    System.out.print("Enter income amount to add: ");
+    double num = sc.nextDouble();
+    income += num;
+    System.out.println("Income added successfully!");
+    System.out.println("Total Income: " + income);
 }
 
 public static void addExpense(){
     System.out.println("ADD EXPENSE");
     // Add logic to add expense
+  
+    System.out.print("Enter expense amount to add: ");
+    double num = sc.nextDouble();
+    expense += num;
+    System.out.println("Expense added successfully!");
+    System.out.println("Total Expense: " + expense);
 }
 public static void viewAllTransactions(){
     System.out.println("VIEW ALL TRANSACTIONS");
