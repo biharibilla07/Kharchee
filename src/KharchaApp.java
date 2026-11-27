@@ -1,13 +1,14 @@
 
 import java.util.ArrayList;
 import java.util.Scanner;
-
+import java.time.YearMonth;
 
 
 class KharchaApp{
 
     static double income = 0;
     static double expense = 0;
+    static double monthlyBudget = 0.0;
     static ArrayList<Double> incomes = new ArrayList<>();
     static ArrayList<Double> expenses = new ArrayList<>();
     static ArrayList<String> transactions = new ArrayList<>();
@@ -35,7 +36,8 @@ class KharchaApp{
         System.out.println("4. VIEW ACCOUNT BALANCE");
         System.out.println("5. VIEW EXPENSE SUMMARY");
         System.out.println("6. SET MONTHLY BUDGET");
-        System.out.println("7. EXIT");
+        System.out.println("7. VIEW MONTHLY BUDGET STATUS");
+        System.out.println("8. EXIT");
 
         System.out.print("\n\nENTER YOUR CHOICE : \n");
         int choice = sc.nextInt();
@@ -46,7 +48,8 @@ class KharchaApp{
             case 4 -> viewAccountBalance();
             case 5 -> viewExpenseSummary();
             case 6 -> setMonthlyBudget();
-            case 7 -> {exit(); return ;} // Exit the application;
+            case 7 -> viewMonthlyBudgetStatus();
+            case 8 -> {exit(); return ;} // Exit the application;
 
             default -> {
                 System.out.println("Invalid choice. Please try again.");
@@ -118,6 +121,11 @@ public static void viewExpenseSummary(){
 public static void setMonthlyBudget(){
     System.out.println("SET MONTHLY BUDGET");
     // Add logic to set monthly budget
+    System.out.print("Enter your monthly budget: ");
+    monthlyBudget = sc.nextDouble();
+
+    System.out.println("Monthly budget set successfully!");
+    System.out.println("Your Budget: " + monthlyBudget);
 }
 
 public static void exit(){
@@ -125,5 +133,58 @@ public static void exit(){
    
     // Add logic to exit the application
 }
+
+public static void viewCurrentMonth() {
+
+    YearMonth currentMonth = YearMonth.now();
+
+    System.out.println("CURRENT BUDGET MONTH: " + currentMonth);
+
 }
 
+public static void viewMonthlyBudgetStatus() {
+    System.out.println("VIEW MONTHLY BUDGET STATUS");
+    // Add logic to view monthly budget status
+    double remainingBudget = monthlyBudget - expense;
+    if (monthlyBudget == 0) {
+        System.out.println("Monthly budget is not set.");
+
+    } 
+    else {
+        System.out.println("Monthly Budget: " + monthlyBudget);
+        System.out.println("Total Expenses: " + expense);
+        System.out.println("Remaining Budget: " + remainingBudget);
+        if (remainingBudget >= 0) {
+            System.out.println("You are within your budget.");
+        } else {
+            System.out.println("You have exceeded your budget.");
+        }
+        budgetAlert();
+    }
+    
+}
+
+public static void budgetAlert(){
+    if (monthlyBudget == 0) {
+        System.out.println("Monthly budget is not set.");
+        return;
+
+    }
+    
+    double percSpend = (expense/monthlyBudget)*100;
+    
+    if (percSpend>=80 && percSpend<100) {
+        System.out.println("WARNING: You have used " + percSpend + "% of your budget!");
+    }
+    else if (percSpend>100){
+        System.out.println("ALERT: You have exceeded your budget!");
+    }
+    else if (percSpend == 100 ){
+        System.out.println("Budget exhausted");
+    }
+    else {
+        System.out.println("Budget under control");
+    }
+}
+}
+ 
